@@ -9,7 +9,7 @@ export function TermsContent({ lang }: { lang: Language }) {
           Nutzungsbedingungen
         </h1>
         <p>
-          <small className="text-secondary-text/80">Stand: Februar 2026</small>
+          <small className="text-secondary-text/80">Stand: 9. Dezember 2026</small>
         </p>
 
         <h3 className="text-lg font-bold text-foreground mt-6 mb-2">
@@ -31,7 +31,9 @@ export function TermsContent({ lang }: { lang: Language }) {
           gespeichert. Optional kannst du ein Foto hochladen, das kurzzeitig
           verarbeitet wird, um eine Nährwertschätzung zu erhalten, sowie dein
           Gewicht mit Apple Health synchronisieren. Weitere Informationen zur
-          Datenverarbeitung findest du in der Datenschutzerklärung.
+          Datenverarbeitung findest du in der Datenschutzerklärung. Du kannst
+          den Barcode eines Produkts scannen, um Nährwerte in der offenen
+          Datenbank Open Food Facts nachzuschlagen.
         </p>
 
         <h3 className="text-lg font-bold text-foreground mt-6 mb-2">
@@ -42,6 +44,9 @@ export function TermsContent({ lang }: { lang: Language }) {
           medizinische, ernährungsmedizinische oder sonstige
           Gesundheitsberatung. Konsultiere bei gesundheitlichen Fragen
           qualifiziertes Fachpersonal. Nutzung auf eigenes Risiko.
+          Produktdaten aus Open Food Facts stammen von der Community, sind ohne
+          Gewähr und können unvollständig oder falsch sein; vergleiche sie mit
+          der Packung.
         </p>
 
         <h3 className="text-lg font-bold text-foreground mt-6 mb-2">
@@ -84,7 +89,8 @@ export function TermsContent({ lang }: { lang: Language }) {
         <p>
           Zur Bereitstellung einzelner Funktionen nutzt der Anbieter Dienste
           Dritter (u. a. Supabase für Storage, OpenAI für Bildanalyse, Upstash
-          für Rate Limiting, Apple für In-App-Käufe). Für deren Leistungen
+          für Rate Limiting, Apple für In-App-Käufe, Open Food Facts für
+          Produktdaten (Barcode-Scan)). Für deren Leistungen
           können ergänzend deren Bedingungen gelten. Der Anbieter haftet nicht
           für Ausfälle oder Änderungen dieser Drittanbieter, soweit gesetzlich
           zulässig.
@@ -184,7 +190,8 @@ export function TermsContent({ lang }: { lang: Language }) {
         <p>
           Informationen zur Verarbeitung personenbezogener Daten (u. a.
           kurzzeitige Bildverarbeitung, IP-Adresse für Rate Limiting,
-          anonymisierte App-Nutzungsdaten) findest du in der
+          anonymisierte App-Nutzungsdaten, Barcode-Abfrage bei Open Food Facts)
+          findest du in der
           Datenschutzerklärung.
         </p>
 
@@ -215,7 +222,7 @@ export function TermsContent({ lang }: { lang: Language }) {
       </h1>
       <p>
         <small className="text-secondary-text/80">
-          Effective: February 2026
+          Effective: December 9, 2026
         </small>
       </p>
 
@@ -234,7 +241,8 @@ export function TermsContent({ lang }: { lang: Language }) {
         nutrition values. Food logs are stored locally on your device. You may
         optionally upload a photo for short-term processing to obtain a
         nutrition estimate, and sync your weight data with Apple Health. See the
-        Privacy Policy for details.
+        Privacy Policy for details. You can scan a product barcode to look up
+        nutrition facts in the open database Open Food Facts.
       </p>
 
       <h3 className="text-lg font-bold text-foreground mt-6 mb-2">
@@ -243,7 +251,9 @@ export function TermsContent({ lang }: { lang: Language }) {
       <p>
         Nutrition outputs are estimates and do not constitute medical,
         nutritional, or health advice. Consult qualified professionals for
-        health-related questions. You use the App at your own risk.
+        health-related questions. You use the App at your own risk. Product data
+        from Open Food Facts is provided by its community without warranty and
+        may be incomplete or incorrect; check it against the package.
       </p>
 
       <h3 className="text-lg font-bold text-foreground mt-6 mb-2">
@@ -283,8 +293,9 @@ export function TermsContent({ lang }: { lang: Language }) {
       </h3>
       <p>
         The App relies on third-party services (including Supabase for storage,
-        OpenAI for image analysis, Upstash for rate limiting, and Apple for
-        in-app purchases). Their terms may apply in addition. The Provider is
+        OpenAI for image analysis, Upstash for rate limiting, Apple for in-app
+        purchases, and Open Food Facts for product data (barcode scan)). Their
+        terms may apply in addition. The Provider is
         not liable for outages or changes by those services to the extent
         permitted by law.
       </p>
@@ -367,8 +378,9 @@ export function TermsContent({ lang }: { lang: Language }) {
       <h3 className="text-lg font-bold text-foreground mt-6 mb-2">Privacy</h3>
       <p>
         Information on the processing of personal data (including short-term
-        image processing, IP address for rate limiting, and anonymized app usage
-        data) is set out in the Privacy Policy.
+        image processing, IP address for rate limiting, anonymized app usage
+        data, and barcode lookups via Open Food Facts) is set out in the Privacy
+        Policy.
       </p>
 
       <h3 className="text-lg font-bold text-foreground mt-6 mb-2">

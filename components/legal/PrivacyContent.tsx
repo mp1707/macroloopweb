@@ -9,7 +9,7 @@ export function PrivacyContent({ lang }: { lang: Language }) {
           Datenschutzerklärung
         </h1>
         <p>
-          <strong>Stand:</strong> Februar 2026
+          <strong>Stand:</strong> 9. Dezember 2026
         </p>
 
         <h2 className="text-xl font-bold text-foreground mt-8 mb-4">
@@ -60,6 +60,13 @@ export function PrivacyContent({ lang }: { lang: Language }) {
             Bild innerhalb von ~1 Stunde.
           </li>
           <li>
+            <b>Barcode-Scan (optional):</b> Scannst du einen Barcode, fragt die
+            App die Produktdaten direkt bei der offenen Lebensmitteldatenbank{" "}
+            <b>Open Food Facts (Frankreich)</b> ab. Übertragen werden{" "}
+            <b>nur der Barcode</b> und, technisch bedingt, deine{" "}
+            <b>IP-Adresse</b>. Wir selbst erhalten diese Daten <b>nicht</b>.
+          </li>
+          <li>
             <b>Rate Limiting:</b> zur Missbrauchsabwehr verarbeiten wir die{" "}
             <b>IP-Adresse</b> über Upstash Redis in{" "}
             <b>eu-central-1 (Frankfurt, AWS)</b>. Die Zähler sind{" "}
@@ -90,6 +97,18 @@ export function PrivacyContent({ lang }: { lang: Language }) {
             Informationen/EXIF enthalten.
           </li>
           <li>
+            <b>Barcode-Scan (optional):</b> Erkennt die Kamera einen Barcode,
+            sendet die App diesen Barcode direkt von deinem Gerät an Open Food
+            Facts (world.openfoodfacts.org), um Produktname und Nährwerte
+            abzurufen. Dabei werden technisch bedingt deine <b>IP-Adresse</b>{" "}
+            und eine Kennung der App (Name, Version und unsere Kontaktadresse;
+            keine Geräte- oder Nutzerkennung) übertragen. Die abgerufenen
+            Produktdaten speichert die App in einem Zwischenspeicher auf deinem
+            Gerät. Trägst du ein Produkt ein, wird es wie jeder andere Eintrag{" "}
+            <b>nur auf deinem Gerät</b> gespeichert. Den Barcode speichern wir
+            nicht im Eintrag und senden ihn nicht an unsere Analytics.
+          </li>
+          <li>
             <b>Technisch erforderlich für Ratelimiting (Sicherheit):</b>{" "}
             <b>IP-Adresse</b>, Zeitstempel und ein Zähler werden über Upstash
             Redis in <b>eu-central-1 (Frankfurt, AWS)</b> verarbeitet, um
@@ -118,6 +137,10 @@ export function PrivacyContent({ lang }: { lang: Language }) {
           <li>
             <b>App-Funktion (Bildanalyse):</b> Vertragserfüllung/vorvertragliche
             Maßnahmen (Art. 6 Abs. 1 lit. b DSGVO).
+          </li>
+          <li>
+            <b>App-Funktion (Barcode-Scan):</b> Vertragserfüllung (Art. 6 Abs. 1
+            lit. b DSGVO).
           </li>
           <li>
             <b>IT-Sicherheit/Betrieb (Ratelimiting & Hosting-Logs):</b>{" "}
@@ -185,6 +208,24 @@ export function PrivacyContent({ lang }: { lang: Language }) {
             Global/USA. Speichert Access-Logs (IPs) zu Sicherheitszwecken.
             (SCCs/DPF).
           </li>
+          <li>
+            <b>Open Food Facts</b> (gemeinnütziger Verein nach französischem
+            Recht, Saint-Maur-des-Fossés, Frankreich) — offene
+            Lebensmitteldatenbank; erhält beim Barcode-Scan den Barcode und deine
+            IP-Adresse und verarbeitet sie als{" "}
+            <b>eigener Verantwortlicher, nicht in unserem Auftrag</b> (kein
+            Auftragsverarbeiter). Laut seiner Datenschutzerklärung bewahrt Open
+            Food Facts Zugriffsprotokolle mit IP-Adresse bis zu <b>3 Jahre</b>{" "}
+            auf:{" "}
+            <a
+              href="https://world.openfoodfacts.org/privacy"
+              className="text-primary hover:underline"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              https://world.openfoodfacts.org/privacy
+            </a>
+          </li>
         </ul>
 
         <h2 className="text-xl font-bold text-foreground mt-8 mb-4">
@@ -195,7 +236,8 @@ export function PrivacyContent({ lang }: { lang: Language }) {
           Storage und Ratelimiting <b>in der EU (Frankfurt, eu-central-1)</b>{" "}
           gespeichert werden, kann ein <b>Remote-Zugriff aus den USA</b> nicht
           ausgeschlossen werden. Übermittlungen/Zugriffe stützen wir auf
-          geeignete Garantien (insb. EU-Standardvertragsklauseln, SCCs).
+          geeignete Garantien (insb. EU-Standardvertragsklauseln, SCCs). Open
+          Food Facts hat seinen Sitz in der EU (Frankreich).
         </p>
 
         <h2 className="text-xl font-bold text-foreground mt-8 mb-4">
@@ -210,6 +252,12 @@ export function PrivacyContent({ lang }: { lang: Language }) {
             <b>Ratelimiting-Zähler (Upstash):</b> <b>kurzlebig</b> und verfallen
             automatisch mit dem Sliding-Window (<b>~60 Sekunden</b>). Systemlogs
             des Anbieters können abweichen (Sicherheits-/Betriebszwecke).
+          </li>
+          <li>
+            <b>Produktdaten-Zwischenspeicher (Barcode-Scan):</b> auf deinem
+            Gerät, höchstens <b>500 Produkte</b>, gefundene Produkte bis zu{" "}
+            <b>30 Tage</b>, sonst <b>1 Tag</b>; wird mit der App gelöscht und
+            kann vom System jederzeit geleert werden.
           </li>
           <li>
             <b>Food-Logs:</b> verbleiben ausschließlich auf deinem Gerät, bis du
@@ -289,6 +337,9 @@ export function PrivacyContent({ lang }: { lang: Language }) {
           <br />
           Vercel — Hosting & CDN (Global/USA); kann IP-Adressen aus
           Sicherheitsgründen protokollieren.
+          <br />
+          Open Food Facts — offene Produktdatenbank (Frankreich); Abfrage nur
+          beim Scannen eines Barcodes; eigener Verantwortlicher.
         </p>
       </div>
     );
@@ -300,7 +351,7 @@ export function PrivacyContent({ lang }: { lang: Language }) {
         Privacy Policy
       </h1>
       <p>
-        <strong>Effective:</strong> February 2026
+        <strong>Effective:</strong> December 9, 2026
       </p>
 
       <h2 className="text-xl font-bold text-foreground mt-8 mb-4">
@@ -343,6 +394,13 @@ export function PrivacyContent({ lang }: { lang: Language }) {
           <b>deletes the image within ~1 hour</b>.
         </li>{" "}
         <li>
+          <b>Barcode scan (optional):</b> When you scan a barcode, the app looks
+          up the product directly in the open food database{" "}
+          <b>Open Food Facts (France)</b>. Only the <b>barcode</b> and, for
+          technical reasons, your <b>IP address</b> are transmitted. We do{" "}
+          <b>not</b> receive this data ourselves.
+        </li>
+        <li>
           <b>Rate limiting:</b> we process the <b>IP address</b> for abuse
           prevention using Upstash Redis in <b>eu-central-1 (Frankfurt, AWS)</b>
           . Counters are <b>short-lived (~60 s window)</b> and not linked to
@@ -368,6 +426,17 @@ export function PrivacyContent({ lang }: { lang: Language }) {
           <b>Optional photo (User Content):</b> temporarily stored in Supabase (
           <b>eu-central-1, Frankfurt</b>) to enable analysis. Please avoid
           uploading images of people or personal data/EXIF.
+        </li>
+        <li>
+          <b>Barcode scan (optional):</b> When the camera detects a barcode, the
+          app sends this barcode directly from your device to Open Food Facts
+          (world.openfoodfacts.org) to retrieve the product name and nutrition
+          facts. For technical reasons, your <b>IP address</b> and an app
+          identifier (name, version and our contact address; no device or user
+          identifier) are transmitted. The app keeps the retrieved product data
+          in a cache on your device. If you log a product, it is stored{" "}
+          <b>on your device only</b>, like any other entry. We do not store the
+          barcode in the entry and do not send it to our analytics.
         </li>
         <li>
           <b>Technically necessary for rate limiting (security):</b>{" "}
@@ -397,6 +466,10 @@ export function PrivacyContent({ lang }: { lang: Language }) {
         <li>
           <b>App functionality (image analysis):</b> performance of contract
           (Art. 6(1)(b) GDPR).
+        </li>
+        <li>
+          <b>App functionality (barcode scan):</b> performance of contract (Art.
+          6(1)(b) GDPR).
         </li>
         <li>
           <b>Security/operations (rate limiting & hosting logs):</b> legitimate
@@ -435,7 +508,7 @@ export function PrivacyContent({ lang }: { lang: Language }) {
       </ol>
 
       <h2 className="text-xl font-bold text-foreground mt-8 mb-4">
-        Processors
+        Recipients / Processors
       </h2>
       <ul className="list-disc pl-5 space-y-2">
         <li>
@@ -461,6 +534,22 @@ export function PrivacyContent({ lang }: { lang: Language }) {
           Global/USA. Stores access logs (IPs) for security purposes.
           (SCCs/DPF).
         </li>
+        <li>
+          <b>Open Food Facts</b> (non-profit association under French law,
+          Saint-Maur-des-Fossés, France) — open food database; receives the
+          barcode and your IP address when you scan a barcode and processes them
+          as an <b>independent controller, not on our behalf</b> (not a
+          processor). According to its privacy policy, Open Food Facts keeps
+          access logs including IP addresses for up to <b>3 years</b>:{" "}
+          <a
+            href="https://world.openfoodfacts.org/privacy"
+            className="text-primary hover:underline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            https://world.openfoodfacts.org/privacy
+          </a>
+        </li>
       </ul>
 
       <h2 className="text-xl font-bold text-foreground mt-8 mb-4">
@@ -470,7 +559,8 @@ export function PrivacyContent({ lang }: { lang: Language }) {
         Our providers are US-based. While data at rest for storage and rate
         limiting is kept in the EU (<b>Frankfurt, eu-central-1</b>), remote
         access from the US cannot be excluded. Transfers rely on appropriate
-        safeguards such as the EU Standard Contractual Clauses (SCCs).
+        safeguards such as the EU Standard Contractual Clauses (SCCs). Open Food
+        Facts is based in the EU (France).
       </p>
 
       <h2 className="text-xl font-bold text-foreground mt-8 mb-4">Retention</h2>
@@ -483,6 +573,12 @@ export function PrivacyContent({ lang }: { lang: Language }) {
           <b>Rate limiting counters (Upstash):</b> short-lived and expire
           automatically with the sliding-window (<b>~60 seconds</b>). Provider
           system logs may have different retention for security/operations.
+        </li>
+        <li>
+          <b>Product data cache (barcode scan):</b> on your device, at most{" "}
+          <b>500 products</b>, products found for up to <b>30 days</b>,
+          otherwise <b>1 day</b>; deleted with the app and may be cleared by the
+          system at any time.
         </li>
         <li>
           <b>Food logs:</b> remain on your device until you delete them or
@@ -536,6 +632,9 @@ export function PrivacyContent({ lang }: { lang: Language }) {
         PostHog — product analytics & crash reporting (EU).
         <br />
         Vercel — Hosting & CDN (Global/USA); may log IP addresses for security.
+        <br />
+        Open Food Facts — open product database (France); queried only when you
+        scan a barcode; independent controller.
       </p>
     </div>
   );
