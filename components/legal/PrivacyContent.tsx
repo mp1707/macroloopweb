@@ -67,6 +67,18 @@ export function PrivacyContent({ lang }: { lang: Language }) {
             <b>IP-Adresse</b>. Wir selbst erhalten diese Daten <b>nicht</b>.
           </li>
           <li>
+            <b>Spracheingabe (optional):</b> Die App nutzt die Spracherkennung
+            von <b>Apple</b>. Dabei kann iOS deine Sprachaufnahme zur Erkennung
+            an Apple übertragen. Die Audioaufnahme wird von der App{" "}
+            <b>nicht gespeichert</b> und <b>nicht an uns</b> gesendet.
+          </li>
+          <li>
+            <b>Abo (MacroLoop Pro):</b> Kauf und Zahlung laufen über Apple. Zur
+            Verwaltung des Abos verarbeitet <b>RevenueCat</b> Kauf- und
+            Abodaten mit einer <b>anonymen App-User-ID</b>; kein Name, keine
+            E-Mail-Adresse, keine Zahlungsdaten.
+          </li>
+          <li>
             <b>Rate Limiting:</b> zur Missbrauchsabwehr verarbeiten wir die{" "}
             <b>IP-Adresse</b> über Upstash Redis in{" "}
             <b>eu-central-1 (Frankfurt, AWS)</b>. Die Zähler sind{" "}
@@ -109,6 +121,27 @@ export function PrivacyContent({ lang }: { lang: Language }) {
             nicht im Eintrag und senden ihn nicht an unsere Analytics.
           </li>
           <li>
+            <b>Spracheingabe (optional):</b> Erlaubst du Mikrofon und
+            Spracherkennung, wandelt die Spracherkennung von Apple
+            (Speech-Framework von iOS) deine Sprache in Text um. Die App lässt
+            dabei die Erkennung auf Apples Servern zu; je nach Gerät und Sprache
+            überträgt iOS die Audioaufnahme dafür an <b>Apple</b>. Apple
+            verarbeitet sie nach seinen eigenen Datenschutzbestimmungen. Die
+            App speichert die Audioaufnahme nicht und sendet sie nicht an uns.
+            Der erkannte Text landet im Eingabefeld und wird wie getippter Text
+            behandelt.
+          </li>
+          <li>
+            <b>Abonnement (MacroLoop Pro):</b> Kauf und Zahlung laufen
+            ausschließlich über Apple (In-App-Käufe). Um dein Abo zu prüfen und
+            zu verwalten, nutzt die App <b>RevenueCat</b>. Dabei werden eine
+            zufällig erzeugte, <b>anonyme App-User-ID</b>, Kauf- und Abodaten
+            (z. B. gekauftes Produkt, Kauf- und Ablaufzeitpunkt, Abo-Status)
+            und technisch bedingt deine <b>IP-Adresse</b> übertragen. Wir legen
+            kein Nutzerkonto an und geben RevenueCat weder Namen noch
+            E-Mail-Adresse. Zahlungsdaten erhalten weder wir noch RevenueCat.
+          </li>
+          <li>
             <b>Technisch erforderlich für Ratelimiting (Sicherheit):</b>{" "}
             <b>IP-Adresse</b>, Zeitstempel und ein Zähler werden über Upstash
             Redis in <b>eu-central-1 (Frankfurt, AWS)</b> verarbeitet, um
@@ -140,6 +173,14 @@ export function PrivacyContent({ lang }: { lang: Language }) {
           </li>
           <li>
             <b>App-Funktion (Barcode-Scan):</b> Vertragserfüllung (Art. 6 Abs. 1
+            lit. b DSGVO).
+          </li>
+          <li>
+            <b>App-Funktion (Spracheingabe):</b> Vertragserfüllung (Art. 6 Abs.
+            1 lit. b DSGVO).
+          </li>
+          <li>
+            <b>Abo-Verwaltung (RevenueCat):</b> Vertragserfüllung (Art. 6 Abs. 1
             lit. b DSGVO).
           </li>
           <li>
@@ -204,6 +245,20 @@ export function PrivacyContent({ lang }: { lang: Language }) {
             Crash-Reporting; Region: <b>EU (Frankfurt) / USA</b>.
           </li>
           <li>
+            <b>RevenueCat, Inc.</b> — Verwaltung der In-App-Abos (Kaufprüfung,
+            Abo-Status) als <b>Auftragsverarbeiter</b>; Region: <b>USA</b>.
+            Verarbeitet eine anonyme App-User-ID sowie Kauf- und Abodaten.
+            Datenschutzerklärung:{" "}
+            <a
+              href="https://www.revenuecat.com/privacy"
+              className="text-primary hover:underline"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              https://www.revenuecat.com/privacy
+            </a>
+          </li>
+          <li>
             <b>Vercel Inc.</b> — Hosting & CDN für die Webseite. Region:
             Global/USA. Speichert Access-Logs (IPs) zu Sicherheitszwecken.
             (SCCs/DPF).
@@ -224,6 +279,20 @@ export function PrivacyContent({ lang }: { lang: Language }) {
               rel="noopener noreferrer"
             >
               https://world.openfoodfacts.org/privacy
+            </a>
+          </li>
+          <li>
+            <b>Apple</b> — Abwicklung von In-App-Käufen über den App Store und
+            Spracherkennung (Speech-Framework von iOS); verarbeitet diese Daten
+            nach seinen eigenen Datenschutzbestimmungen, nicht in unserem
+            Auftrag:{" "}
+            <a
+              href="https://www.apple.com/legal/privacy/"
+              className="text-primary hover:underline"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              https://www.apple.com/legal/privacy/
             </a>
           </li>
         </ul>
@@ -258,6 +327,9 @@ export function PrivacyContent({ lang }: { lang: Language }) {
             Gerät, höchstens <b>500 Produkte</b>, gefundene Produkte bis zu{" "}
             <b>30 Tage</b>, sonst <b>1 Tag</b>; wird mit der App gelöscht und
             kann vom System jederzeit geleert werden.
+          </li>
+          <li>
+            <b>Sprachaufnahmen:</b> werden von der App nicht gespeichert.
           </li>
           <li>
             <b>Food-Logs:</b> verbleiben ausschließlich auf deinem Gerät, bis du
@@ -335,6 +407,12 @@ export function PrivacyContent({ lang }: { lang: Language }) {
           <br />
           PostHog — Produktanalytics & Crash-Reporting (EU).
           <br />
+          RevenueCat — Abo-Verwaltung mit anonymer App-User-ID (USA);
+          Auftragsverarbeiter.
+          <br />
+          Apple — In-App-Käufe und Spracherkennung; nach Apples eigenen
+          Datenschutzbestimmungen.
+          <br />
           Vercel — Hosting & CDN (Global/USA); kann IP-Adressen aus
           Sicherheitsgründen protokollieren.
           <br />
@@ -401,6 +479,19 @@ export function PrivacyContent({ lang }: { lang: Language }) {
           <b>not</b> receive this data ourselves.
         </li>
         <li>
+          <b>Voice input (optional):</b> The app uses <b>Apple</b>&apos;s speech
+          recognition. iOS may send your voice recording to Apple for
+          recognition. The app does <b>not store</b> the audio and does{" "}
+          <b>not send it to us</b>.
+        </li>
+        <li>
+          <b>Subscription (MacroLoop Pro):</b> Purchases and payment are handled
+          by Apple. To manage your subscription, <b>RevenueCat</b> processes
+          purchase and subscription data with an{" "}
+          <b>anonymous app user ID</b>; no name, no email address, no payment
+          data.
+        </li>
+        <li>
           <b>Rate limiting:</b> we process the <b>IP address</b> for abuse
           prevention using Upstash Redis in <b>eu-central-1 (Frankfurt, AWS)</b>
           . Counters are <b>short-lived (~60 s window)</b> and not linked to
@@ -439,6 +530,26 @@ export function PrivacyContent({ lang }: { lang: Language }) {
           barcode in the entry and do not send it to our analytics.
         </li>
         <li>
+          <b>Voice input (optional):</b> If you allow microphone and speech
+          recognition access, Apple&apos;s speech recognition (the iOS Speech
+          framework) converts your speech to text. The app allows recognition on
+          Apple&apos;s servers; depending on device and language, iOS sends the
+          audio to <b>Apple</b> for this purpose. Apple processes it under its
+          own privacy policy. The app does not store the audio and does not send
+          it to us. The recognized text is placed in the input field and treated
+          like typed text.
+        </li>
+        <li>
+          <b>Subscription (MacroLoop Pro):</b> Purchases and payment are handled
+          exclusively by Apple (in-app purchases). To verify and manage your
+          subscription, the app uses <b>RevenueCat</b>. A randomly generated{" "}
+          <b>anonymous app user ID</b>, purchase and subscription data (e.g.
+          product purchased, purchase and expiry time, subscription status) and,
+          for technical reasons, your <b>IP address</b> are transmitted. We do
+          not create a user account and do not give RevenueCat your name or
+          email address. Neither we nor RevenueCat receive payment data.
+        </li>
+        <li>
           <b>Technically necessary for rate limiting (security):</b>{" "}
           <b>IP address</b>, timestamps and a counter processed via Upstash
           Redis in <b>eu-central-1 (Frankfurt, AWS)</b> to prevent abuse and
@@ -470,6 +581,14 @@ export function PrivacyContent({ lang }: { lang: Language }) {
         <li>
           <b>App functionality (barcode scan):</b> performance of contract (Art.
           6(1)(b) GDPR).
+        </li>
+        <li>
+          <b>App functionality (voice input):</b> performance of contract (Art.
+          6(1)(b) GDPR).
+        </li>
+        <li>
+          <b>Subscription management (RevenueCat):</b> performance of contract
+          (Art. 6(1)(b) GDPR).
         </li>
         <li>
           <b>Security/operations (rate limiting & hosting logs):</b> legitimate
@@ -530,6 +649,20 @@ export function PrivacyContent({ lang }: { lang: Language }) {
           reporting; region: <b>EU (Frankfurt) / US</b>.
         </li>
         <li>
+          <b>RevenueCat, Inc.</b> — in-app subscription management (purchase
+          verification, subscription status) as a <b>processor</b>; region:{" "}
+          <b>US</b>. Processes an anonymous app user ID and purchase and
+          subscription data. Privacy policy:{" "}
+          <a
+            href="https://www.revenuecat.com/privacy"
+            className="text-primary hover:underline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            https://www.revenuecat.com/privacy
+          </a>
+        </li>
+        <li>
           <b>Vercel Inc.</b> — Hosting & CDN for the website. Region:
           Global/USA. Stores access logs (IPs) for security purposes.
           (SCCs/DPF).
@@ -548,6 +681,19 @@ export function PrivacyContent({ lang }: { lang: Language }) {
             rel="noopener noreferrer"
           >
             https://world.openfoodfacts.org/privacy
+          </a>
+        </li>
+        <li>
+          <b>Apple</b> — processing of in-app purchases via the App Store and
+          speech recognition (iOS Speech framework); processes this data under
+          its own privacy policy, not on our behalf:{" "}
+          <a
+            href="https://www.apple.com/legal/privacy/"
+            className="text-primary hover:underline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            https://www.apple.com/legal/privacy/
           </a>
         </li>
       </ul>
@@ -579,6 +725,9 @@ export function PrivacyContent({ lang }: { lang: Language }) {
           <b>500 products</b>, products found for up to <b>30 days</b>,
           otherwise <b>1 day</b>; deleted with the app and may be cleared by the
           system at any time.
+        </li>
+        <li>
+          <b>Voice recordings:</b> not stored by the app.
         </li>
         <li>
           <b>Food logs:</b> remain on your device until you delete them or
@@ -630,6 +779,12 @@ export function PrivacyContent({ lang }: { lang: Language }) {
         (eu-central-1, Frankfurt, AWS).
         <br />
         PostHog — product analytics & crash reporting (EU).
+        <br />
+        RevenueCat — subscription management with an anonymous app user ID
+        (US); processor.
+        <br />
+        Apple — in-app purchases and speech recognition; under Apple&apos;s own
+        privacy policy.
         <br />
         Vercel — Hosting & CDN (Global/USA); may log IP addresses for security.
         <br />

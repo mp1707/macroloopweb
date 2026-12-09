@@ -50,7 +50,7 @@ export function SupportContent({ lang }: { lang: Language }) {
           <b>Where is my data?</b> Food logs stay on device. Optional photos are stored briefly in a private Supabase bucket and auto-deleted within ~1 h.
         </li>
         <li>
-          <b>How do I delete everything?</b> Delete logs in-app or uninstall. Server-side photos auto-delete; we don't keep accounts or profiles.
+          <b>How do I delete everything?</b> Delete logs in-app or uninstall. Server-side photos auto-delete; we don&apos;t keep accounts or profiles.
         </li>
         <li><b>Tracking?</b> None – no analytics/ads/trackers.</li>
       </ul>

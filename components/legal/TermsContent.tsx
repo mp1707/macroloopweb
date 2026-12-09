@@ -16,9 +16,9 @@ export function TermsContent({ lang }: { lang: Language }) {
           Geltungsbereich
         </h3>
         <p>
-          Diese Nutzungsbedingungen regeln die Nutzung der iOS-App „MacroLoop"
-          („App") von Marco Preuss – Einzelunternehmen, Augustenburgstraße 8d,
-          76229 Karlsruhe, Deutschland („Anbieter"). Abweichende Bedingungen
+          Diese Nutzungsbedingungen regeln die Nutzung der iOS-App „MacroLoop&quot;
+          („App&quot;) von Marco Preuss – Einzelunternehmen, Augustenburgstraße 8d,
+          76229 Karlsruhe, Deutschland („Anbieter&quot;). Abweichende Bedingungen
           gelten nicht.
         </p>
 
@@ -64,7 +64,7 @@ export function TermsContent({ lang }: { lang: Language }) {
           Benutzerinhalte
         </h3>
         <p>
-          Für Texte und Bilder, die du hochlädst („Benutzerinhalte"), trägst du
+          Für Texte und Bilder, die du hochlädst („Benutzerinhalte&quot;), trägst du
           die Verantwortung. Lade keine Inhalte hoch, die Rechte Dritter
           verletzen, rechtswidrig sind oder identifizierbare Personen zeigen. Du
           räumst dem Anbieter eine auf die Funktionsbereitstellung beschränkte,
@@ -89,7 +89,8 @@ export function TermsContent({ lang }: { lang: Language }) {
         <p>
           Zur Bereitstellung einzelner Funktionen nutzt der Anbieter Dienste
           Dritter (u. a. Supabase für Storage, OpenAI für Bildanalyse, Upstash
-          für Rate Limiting, Apple für In-App-Käufe, Open Food Facts für
+          für Rate Limiting, Apple für In-App-Käufe und Spracherkennung,
+          RevenueCat für die Abo-Verwaltung, Open Food Facts für
           Produktdaten (Barcode-Scan)). Für deren Leistungen
           können ergänzend deren Bedingungen gelten. Der Anbieter haftet nicht
           für Ausfälle oder Änderungen dieser Drittanbieter, soweit gesetzlich
@@ -112,7 +113,7 @@ export function TermsContent({ lang }: { lang: Language }) {
           <li>
             <b>Testphase:</b> Du erhältst eine 7-tägige kostenlose Testphase.
             Nach Ablauf geht die Testphase automatisch in ein monatliches
-            Abonnement („MacroLoop Pro") über, sofern du nicht spätestens 24
+            Abonnement („MacroLoop Pro&quot;) über, sofern du nicht spätestens 24
             Stunden vor Ende der Testphase kündigst.
           </li>
           <li>
@@ -129,7 +130,7 @@ export function TermsContent({ lang }: { lang: Language }) {
           </li>
           <li>
             <b>Kündigung/Verwaltung:</b> Du kannst das Abo jederzeit in den
-            iOS-Einstellungen bzw. im App Store unter „Abonnements" verwalten
+            iOS-Einstellungen bzw. im App Store unter „Abonnements&quot; verwalten
             und die automatische Verlängerung deaktivieren. Wir können keine
             Kündigungen für dich durchführen.
           </li>
@@ -158,7 +159,7 @@ export function TermsContent({ lang }: { lang: Language }) {
           </li>
           <li>
             <b>Wiederherstellung:</b> Bereits getätigte Käufe/Abos kannst du
-            über „Käufe wiederherstellen" (falls angeboten) bzw. die
+            über „Käufe wiederherstellen&quot; (falls angeboten) bzw. die
             Abo-Einstellungen reaktivieren.
           </li>
         </ul>
@@ -228,9 +229,9 @@ export function TermsContent({ lang }: { lang: Language }) {
 
       <h3 className="text-lg font-bold text-foreground mt-6 mb-2">Scope</h3>
       <p>
-        These Terms govern your use of the iOS app "MacroLoop" (the "App")
+        These Terms govern your use of the iOS app &quot;MacroLoop&quot; (the &quot;App&quot;)
         provided by Marco Preuss – Sole Proprietor, Augustenburgstraße 8d, 76229
-        Karlsruhe, Germany (the "Provider"). Conflicting terms do not apply.
+        Karlsruhe, Germany (the &quot;Provider&quot;). Conflicting terms do not apply.
       </p>
 
       <h3 className="text-lg font-bold text-foreground mt-6 mb-2">
@@ -270,10 +271,10 @@ export function TermsContent({ lang }: { lang: Language }) {
         User Content
       </h3>
       <p>
-        You are responsible for any text or images you upload ("User Content").
+        You are responsible for any text or images you upload (&quot;User Content&quot;).
         Do not upload content that is unlawful, infringes third-party rights, or
         depicts identifiable persons. You grant the Provider a limited,
-        revocable license to process User Content solely to provide the App's
+        revocable license to process User Content solely to provide the App&apos;s
         functionality (e.g., temporary storage, transmission to the AI service).
         No further use will be made.
       </p>
@@ -294,7 +295,8 @@ export function TermsContent({ lang }: { lang: Language }) {
       <p>
         The App relies on third-party services (including Supabase for storage,
         OpenAI for image analysis, Upstash for rate limiting, Apple for in-app
-        purchases, and Open Food Facts for product data (barcode scan)). Their
+        purchases and speech recognition, RevenueCat for subscription
+        management, and Open Food Facts for product data (barcode scan)). Their
         terms may apply in addition. The Provider is
         not liable for outages or changes by those services to the extent
         permitted by law.
@@ -314,7 +316,7 @@ export function TermsContent({ lang }: { lang: Language }) {
       <ul className="list-disc pl-5 space-y-2">
         <li>
           <b>Free Trial:</b> You get a 7-day free trial. After the trial, it
-          automatically converts to a monthly subscription ("MacroLoop Pro")
+          automatically converts to a monthly subscription (&quot;MacroLoop Pro&quot;)
           unless you cancel at least 24 hours before the trial ends.
         </li>
         <li>
@@ -330,7 +332,7 @@ export function TermsContent({ lang }: { lang: Language }) {
         <li>
           <b>Cancellation/Management:</b> You can manage your subscription and
           turn off auto-renew at any time in iOS Settings or the App Store under
-          "Subscriptions." We cannot cancel on your behalf.
+          &quot;Subscriptions.&quot; We cannot cancel on your behalf.
         </li>
         <li>
           <b>Trial per Apple ID:</b> The free trial is generally available once
@@ -352,8 +354,8 @@ export function TermsContent({ lang }: { lang: Language }) {
           receive payment data and do not issue refunds ourselves.
         </li>
         <li>
-          <b>Restore:</b> You can restore purchases/subscriptions via Apple's
-          "Restore Purchases" (if offered) or your Subscriptions settings.
+          <b>Restore:</b> You can restore purchases/subscriptions via Apple&apos;s
+          &quot;Restore Purchases&quot; (if offered) or your Subscriptions settings.
         </li>
       </ul>
 

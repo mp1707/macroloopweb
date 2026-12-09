@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { translations, Language } from "@/lib/translations";
+import { translations } from "@/lib/translations";
 import { LanguageToggle } from "@/components/language-toggle";
 import {
   Camera,
@@ -23,7 +23,7 @@ import {
 import { useLanguage } from "@/hooks/use-language";
 
 export default function Home() {
-  const { lang, setLanguage, mounted } = useLanguage();
+  const { lang, setLanguage } = useLanguage();
   const t = translations[lang];
 
   const iconMap = {
