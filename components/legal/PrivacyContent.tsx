@@ -42,8 +42,18 @@ export function PrivacyContent({ lang }: { lang: Language }) {
             </b>
           </li>
           <li>
-            <b>Food-Logs</b> werden <b>ausschließlich auf deinem Gerät</b>{" "}
-            gespeichert.
+            Dein Ernährungstagebuch (<b>Food-Logs</b>) wird{" "}
+            <b>ausschließlich auf deinem Gerät</b> gespeichert. Für die
+            KI-Funktionen wird nur die jeweilige Beschreibung übertragen (siehe
+            unten).
+          </li>
+          <li>
+            <b>KI-Schätzung (Text, Spracheingabe, Foto):</b> Die Beschreibung
+            deiner Mahlzeit, getippt oder per Spracheingabe erkannt, wird an
+            eine Supabase Edge Function gesendet und von dort an <b>OpenAI</b>{" "}
+            zur Nährwertschätzung übermittelt. Die Edge Function speichert die
+            Beschreibung <b>nicht</b>; das Ergebnis wird{" "}
+            <b>ausschließlich lokal</b> auf deinem Gerät gespeichert.
           </li>
           <li>
             <b>Apple Health:</b> Du kannst optional Gewichtsdaten mit Apple
@@ -92,8 +102,19 @@ export function PrivacyContent({ lang }: { lang: Language }) {
         </h2>
         <ol className="list-decimal pl-5 space-y-2">
           <li>
-            <b>Auf dem Gerät (on-device):</b> deine Food-Logs (Texte, Mengen,
-            Nährwerte). Diese Daten verlassen dein Gerät nicht.
+            <b>Auf dem Gerät (on-device):</b> dein Ernährungstagebuch (Food-Logs:
+            Texte, Mengen, Nährwerte). Das Tagebuch wird nur auf deinem Gerät
+            gespeichert; für die KI-Funktionen werden nur die unten genannten
+            Angaben übertragen.
+          </li>
+          <li>
+            <b>KI-Schätzung per Text oder Spracheingabe:</b> Die Beschreibung
+            deiner Mahlzeit (getippt oder per Spracheingabe erkannt) und die
+            App-Sprache werden per TLS an eine Supabase Edge Function gesendet
+            und von dort an <b>OpenAI</b> zur Nährwertschätzung übermittelt. Die
+            ermittelten Nährwertinfos werden an dein Gerät zurückgesendet und{" "}
+            <b>ausschließlich lokal</b> gespeichert. Die Edge Function speichert
+            die Beschreibung nicht.
           </li>
           <li>
             <b>Apple Health (optional):</b> Wenn du die Verbindung aktivierst,
@@ -105,8 +126,20 @@ export function PrivacyContent({ lang }: { lang: Language }) {
           <li>
             <b>Optionaler Bild-Upload (User Content):</b> kurzfristige
             Speicherung in Supabase (<b>eu-central-1, Frankfurt</b>) zur
-            Analyse. Bitte lade keine Bilder hoch, die Personen oder persönliche
-            Informationen/EXIF enthalten.
+            Analyse. Eine eingegebene Beschreibung wird zusammen mit dem Bild
+            übermittelt. Bitte lade keine Bilder hoch, die Personen oder
+            persönliche Informationen/EXIF enthalten.
+          </li>
+          <li>
+            <b>Zutaten bearbeiten und Zutatenvorschläge (KI):</b> Änderst du die
+            Zutaten eines Eintrags oder Favoriten, werden die Zutatenliste (Name,
+            Menge, Einheit sowie die bisherigen Nährwerte je Zutat) und die
+            App-Sprache zur Neuberechnung an eine Supabase Edge Function und von
+            dort an <b>OpenAI</b> gesendet. Rufst du Zutatenvorschläge ab, werden
+            zusätzlich der Titel der Mahlzeit, ausgeschlossene und bereits
+            vorgeschlagene Zutaten sowie dein <b>Tagesfortschritt</b> bei
+            Kalorien, Protein und Ballaststoffen (Anteil am Ziel, verbleibende
+            Mengen) übertragen. Die Edge Functions speichern diese Angaben nicht.
           </li>
           <li>
             <b>Barcode-Scan (optional):</b> Erkennt die Kamera einen Barcode,
@@ -168,8 +201,12 @@ export function PrivacyContent({ lang }: { lang: Language }) {
         </h2>
         <ul className="list-disc pl-5 space-y-2">
           <li>
-            <b>App-Funktion (Bildanalyse):</b> Vertragserfüllung/vorvertragliche
-            Maßnahmen (Art. 6 Abs. 1 lit. b DSGVO).
+            <b>
+              App-Funktion (KI-Schätzung aus Text, Spracheingabe oder Foto,
+              Neuberechnung, Zutatenvorschläge):
+            </b>{" "}
+            Vertragserfüllung/vorvertragliche Maßnahmen (Art. 6 Abs. 1 lit. b
+            DSGVO).
           </li>
           <li>
             <b>App-Funktion (Barcode-Scan):</b> Vertragserfüllung (Art. 6 Abs. 1
@@ -227,10 +264,12 @@ export function PrivacyContent({ lang }: { lang: Language }) {
         <ul className="list-disc pl-5 space-y-2">
           <li>
             <b>Supabase, Inc.</b> — privater Storage-Bucket & Signed-URLs;
-            Region: <b>eu-central-1 (Frankfurt)</b>.
+            Region: <b>eu-central-1 (Frankfurt)</b>. Edge Functions, die
+            KI-Anfragen an OpenAI weiterleiten.
           </li>
           <li>
-            <b>OpenAI</b> — API für Bildanalyse.{" "}
+            <b>OpenAI</b> — API für die Nährwertschätzung aus Text und Foto, die
+            Neuberechnung und Zutatenvorschläge.{" "}
             <i>Keine Trainingsnutzung der API-Daten by default</i>;
             Eingaben/Ausgaben können bis zu <b>30 Tage</b> zu
             Missbrauchsabwehr-Zwecken vorgehalten werden.
@@ -318,6 +357,11 @@ export function PrivacyContent({ lang }: { lang: Language }) {
             <b>&lt; 1 Stunde</b> nach Upload.
           </li>
           <li>
+            <b>Beschreibungen und Zutatenangaben für die KI-Funktionen:</b>{" "}
+            werden von den Edge Functions nicht gespeichert; bei OpenAI bis zu{" "}
+            <b>30 Tage</b> zur Missbrauchsabwehr (siehe Empfänger).
+          </li>
+          <li>
             <b>Ratelimiting-Zähler (Upstash):</b> <b>kurzlebig</b> und verfallen
             automatisch mit dem Sliding-Window (<b>~60 Sekunden</b>). Systemlogs
             des Anbieters können abweichen (Sicherheits-/Betriebszwecke).
@@ -397,7 +441,8 @@ export function PrivacyContent({ lang }: { lang: Language }) {
           Transparenzhinweise zu Dienstleistern:
           <br />
           Supabase — private Buckets & kurzlebige Signed-URLs (eu-central-1,
-          Frankfurt); Scheduler für Löschvorgänge.
+          Frankfurt); Scheduler für Löschvorgänge; Edge Functions für
+          KI-Anfragen.
           <br />
           OpenAI — API ohne Trainingsnutzung by default; bis zu 30-tägige
           Aufbewahrung zu Abuse-Monitoring.
@@ -457,7 +502,16 @@ export function PrivacyContent({ lang }: { lang: Language }) {
           </b>
         </li>
         <li>
-          <b>Food logs</b> are stored <b>on device only</b>.
+          Your food diary (<b>food logs</b>) is stored <b>on device only</b>.
+          For the AI features, only the respective description is transmitted
+          (see below).
+        </li>
+        <li>
+          <b>AI estimation (text, voice input, photo):</b> The description of
+          your meal, typed or recognized via voice input, is sent to a Supabase
+          Edge Function and forwarded from there to <b>OpenAI</b> for nutrition
+          estimation. The Edge Function does <b>not</b> store the description;
+          the result is stored <b>locally only</b> on your device.
         </li>
         <li>
           <b>Apple Health:</b> You can optionally sync weight data with Apple
@@ -504,8 +558,17 @@ export function PrivacyContent({ lang }: { lang: Language }) {
       </h2>
       <ol className="list-decimal pl-5 space-y-2">
         <li>
-          <b>On device:</b> your food logs (text, amounts, nutrition). Not
-          transmitted.
+          <b>On device:</b> your food diary (food logs: text, amounts,
+          nutrition). The diary is stored on your device only; for the AI
+          features, only the data listed below is transmitted.
+        </li>
+        <li>
+          <b>AI estimation via text or voice input:</b> The description of your
+          meal (typed or recognized via voice input) and the app language are
+          sent over TLS to a Supabase Edge Function and forwarded from there to{" "}
+          <b>OpenAI</b> for nutrition estimation. The estimated nutrition is
+          sent back to your device and stored <b>locally only</b>. The Edge
+          Function does not store the description.
         </li>
         <li>
           <b>Apple Health (optional):</b> If you enable the connection, the app
@@ -515,8 +578,20 @@ export function PrivacyContent({ lang }: { lang: Language }) {
         </li>
         <li>
           <b>Optional photo (User Content):</b> temporarily stored in Supabase (
-          <b>eu-central-1, Frankfurt</b>) to enable analysis. Please avoid
-          uploading images of people or personal data/EXIF.
+          <b>eu-central-1, Frankfurt</b>) to enable analysis. Any description
+          you enter is sent along with the image. Please avoid uploading images
+          of people or personal data/EXIF.
+        </li>
+        <li>
+          <b>Editing ingredients and ingredient suggestions (AI):</b> If you
+          change the ingredients of an entry or favorite, the ingredient list
+          (name, amount, unit and the previous nutrition values per ingredient)
+          and the app language are sent to a Supabase Edge Function and from
+          there to <b>OpenAI</b> for recalculation. If you request ingredient
+          suggestions, the meal title, excluded and already suggested
+          ingredients and your <b>daily progress</b> for calories, protein and
+          fiber (share of goal, remaining amounts) are transmitted as well. The
+          Edge Functions do not store this data.
         </li>
         <li>
           <b>Barcode scan (optional):</b> When the camera detects a barcode, the
@@ -575,8 +650,11 @@ export function PrivacyContent({ lang }: { lang: Language }) {
       </h2>
       <ul className="list-disc pl-5 space-y-2">
         <li>
-          <b>App functionality (image analysis):</b> performance of contract
-          (Art. 6(1)(b) GDPR).
+          <b>
+            App functionality (AI estimation from text, voice input or photo,
+            recalculation, ingredient suggestions):
+          </b>{" "}
+          performance of contract (Art. 6(1)(b) GDPR).
         </li>
         <li>
           <b>App functionality (barcode scan):</b> performance of contract (Art.
@@ -632,10 +710,12 @@ export function PrivacyContent({ lang }: { lang: Language }) {
       <ul className="list-disc pl-5 space-y-2">
         <li>
           <b>Supabase, Inc.</b> — private storage bucket & signed URLs; region:{" "}
-          <b>eu-central-1 (Frankfurt)</b>.
+          <b>eu-central-1 (Frankfurt)</b>. Edge Functions that forward AI
+          requests to OpenAI.
         </li>
         <li>
-          <b>OpenAI</b> — image analysis API.{" "}
+          <b>OpenAI</b> — API for nutrition estimation from text and photos,
+          recalculation and ingredient suggestions.{" "}
           <i>No training on API data by default</i>; inputs/outputs may be
           retained for up to <b>30 days</b> for abuse prevention.
         </li>
@@ -716,6 +796,11 @@ export function PrivacyContent({ lang }: { lang: Language }) {
           after upload.
         </li>{" "}
         <li>
+          <b>Descriptions and ingredient data for the AI features:</b> not
+          stored by the Edge Functions; at OpenAI up to <b>30 days</b> for abuse
+          prevention (see Recipients / Processors).
+        </li>
+        <li>
           <b>Rate limiting counters (Upstash):</b> short-lived and expire
           automatically with the sliding-window (<b>~60 seconds</b>). Provider
           system logs may have different retention for security/operations.
@@ -770,7 +855,8 @@ export function PrivacyContent({ lang }: { lang: Language }) {
         Transparency notes on service providers:
         <br />
         Supabase — private buckets & short-lived signed URLs (eu-central-1,
-        Frankfurt); scheduler for deletion jobs.
+        Frankfurt); scheduler for deletion jobs; Edge Functions for AI
+        requests.
         <br />
         OpenAI — API without training use by default; up to 30-day retention for
         abuse monitoring.

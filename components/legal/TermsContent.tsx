@@ -88,7 +88,8 @@ export function TermsContent({ lang }: { lang: Language }) {
         </h3>
         <p>
           Zur Bereitstellung einzelner Funktionen nutzt der Anbieter Dienste
-          Dritter (u. a. Supabase für Storage, OpenAI für Bildanalyse, Upstash
+          Dritter (u. a. Supabase für Storage, OpenAI für die
+          KI-Nährwertschätzung aus Text und Foto, Upstash
           für Rate Limiting, Apple für In-App-Käufe und Spracherkennung,
           RevenueCat für die Abo-Verwaltung, Open Food Facts für
           Produktdaten (Barcode-Scan)). Für deren Leistungen
@@ -294,7 +295,8 @@ export function TermsContent({ lang }: { lang: Language }) {
       </h3>
       <p>
         The App relies on third-party services (including Supabase for storage,
-        OpenAI for image analysis, Upstash for rate limiting, Apple for in-app
+        OpenAI for AI nutrition estimation from text and photos, Upstash for
+        rate limiting, Apple for in-app
         purchases and speech recognition, RevenueCat for subscription
         management, and Open Food Facts for product data (barcode scan)). Their
         terms may apply in addition. The Provider is
