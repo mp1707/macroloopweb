@@ -85,8 +85,9 @@ export function PrivacyContent({ lang }: { lang: Language }) {
           <li>
             <b>Abo (MacroLoop Pro):</b> Kauf und Zahlung laufen über Apple. Zur
             Verwaltung des Abos verarbeitet <b>RevenueCat</b> Kauf- und
-            Abodaten mit einer <b>anonymen App-User-ID</b>; kein Name, keine
-            E-Mail-Adresse, keine Zahlungsdaten.
+            Abodaten mit einer zufällig erzeugten,{" "}
+            <b>pseudonymen App-User-ID</b>; kein Name, keine E-Mail-Adresse,
+            keine Zahlungsdaten.
           </li>
           <li>
             <b>Rate Limiting:</b> zur Missbrauchsabwehr verarbeiten wir die{" "}
@@ -168,7 +169,8 @@ export function PrivacyContent({ lang }: { lang: Language }) {
             <b>Abonnement (MacroLoop Pro):</b> Kauf und Zahlung laufen
             ausschließlich über Apple (In-App-Käufe). Um dein Abo zu prüfen und
             zu verwalten, nutzt die App <b>RevenueCat</b>. Dabei werden eine
-            zufällig erzeugte, <b>anonyme App-User-ID</b>, Kauf- und Abodaten
+            zufällig erzeugte, <b>pseudonyme App-User-ID</b> (ohne Name oder
+            E-Mail-Adresse), Kauf- und Abodaten
             (z. B. gekauftes Produkt, Kauf- und Ablaufzeitpunkt, Abo-Status)
             und technisch bedingt deine <b>IP-Adresse</b> übertragen. Wir legen
             kein Nutzerkonto an und geben RevenueCat weder Namen noch
@@ -184,10 +186,16 @@ export function PrivacyContent({ lang }: { lang: Language }) {
           </li>
           <li>
             <b>App-Nutzung & Analytics:</b> Standard-Geräteinformationen,
-            App-Lebenszyklus-Ereignisse und anonyme Interaktionsdaten zur
-            Produktverbesserung und Fehlerbehebung. Es werden keine Klarnamen
-            von Lebensmitteln, keine hochgeladenen Bilder und keine
-            personenbezogenen Daten (PII) an unsere Analytics-Server gesendet.
+            App-Lebenszyklus-Ereignisse und <b>pseudonyme Interaktionsdaten</b>,
+            verknüpft mit der zufällig erzeugten App-User-ID (siehe
+            Abonnement), zur Produktverbesserung und um Fehler zu erkennen
+            (z. B. feste Fehlernamen, wenn eine KI-Schätzung fehlschlägt). Bei
+            der Übermittlung wird technisch bedingt deine <b>IP-Adresse</b> an
+            PostHog übertragen; PostHog kann daraus einen ungefähren Standort
+            (Land, Stadt) ableiten. Inhalte deiner Einträge (Mahlzeiten und
+            Lebensmittelnamen, Gewicht, Nährwerte, Gesundheitsdaten),
+            hochgeladene Bilder, Namen oder E-Mail-Adressen werden nicht an
+            PostHog gesendet.
           </li>
           <li>
             <b>Support-Website:</b> Beim Aufruf unserer Webseiten (gehostet bei
@@ -225,9 +233,9 @@ export function PrivacyContent({ lang }: { lang: Language }) {
             berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO).
           </li>
           <li>
-            <b>Produktverbesserung & Fehlerbehebung (Analytics):</b>{" "}
+            <b>Produktverbesserung & Fehlererkennung (Analytics):</b>{" "}
             berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO), um die
-            App-Erfahrung zu optimieren und Abstürze zu beheben.
+            App-Erfahrung zu optimieren und Fehler zu erkennen.
           </li>
         </ul>
 
@@ -280,13 +288,15 @@ export function PrivacyContent({ lang }: { lang: Language }) {
             Zähler (IP, Zeitstempel) zur Fair-Use/Abuse-Prevention.
           </li>
           <li>
-            <b>PostHog, Inc.</b> — Erste-Partei-Produktanalytics &
-            Crash-Reporting; Region: <b>EU (Frankfurt) / USA</b>.
+            <b>PostHog, Inc.</b> — Erste-Partei-Produktanalytics; Region:{" "}
+            <b>EU (Frankfurt) / USA</b>. Verarbeitet pseudonyme Nutzungsdaten,
+            verknüpft mit der App-User-ID, und technisch bedingt die
+            IP-Adresse.
           </li>
           <li>
             <b>RevenueCat, Inc.</b> — Verwaltung der In-App-Abos (Kaufprüfung,
             Abo-Status) als <b>Auftragsverarbeiter</b>; Region: <b>USA</b>.
-            Verarbeitet eine anonyme App-User-ID sowie Kauf- und Abodaten.
+            Verarbeitet eine pseudonyme App-User-ID sowie Kauf- und Abodaten.
             Datenschutzerklärung:{" "}
             <a
               href="https://www.revenuecat.com/privacy"
@@ -450,9 +460,9 @@ export function PrivacyContent({ lang }: { lang: Language }) {
           Upstash — Managed Redis für kurzlebige Ratelimit-Zähler (eu-central-1,
           Frankfurt, AWS).
           <br />
-          PostHog — Produktanalytics & Crash-Reporting (EU).
+          PostHog — Produktanalytics (EU).
           <br />
-          RevenueCat — Abo-Verwaltung mit anonymer App-User-ID (USA);
+          RevenueCat — Abo-Verwaltung mit pseudonymer App-User-ID (USA);
           Auftragsverarbeiter.
           <br />
           Apple — In-App-Käufe und Spracherkennung; nach Apples eigenen
@@ -541,9 +551,9 @@ export function PrivacyContent({ lang }: { lang: Language }) {
         <li>
           <b>Subscription (MacroLoop Pro):</b> Purchases and payment are handled
           by Apple. To manage your subscription, <b>RevenueCat</b> processes
-          purchase and subscription data with an{" "}
-          <b>anonymous app user ID</b>; no name, no email address, no payment
-          data.
+          purchase and subscription data with a randomly generated,{" "}
+          <b>pseudonymous app user ID</b>; no name, no email address, no
+          payment data.
         </li>
         <li>
           <b>Rate limiting:</b> we process the <b>IP address</b> for abuse
@@ -618,7 +628,8 @@ export function PrivacyContent({ lang }: { lang: Language }) {
           <b>Subscription (MacroLoop Pro):</b> Purchases and payment are handled
           exclusively by Apple (in-app purchases). To verify and manage your
           subscription, the app uses <b>RevenueCat</b>. A randomly generated{" "}
-          <b>anonymous app user ID</b>, purchase and subscription data (e.g.
+          <b>pseudonymous app user ID</b> (without name or email address),
+          purchase and subscription data (e.g.
           product purchased, purchase and expiry time, subscription status) and,
           for technical reasons, your <b>IP address</b> are transmitted. We do
           not create a user account and do not give RevenueCat your name or
@@ -633,10 +644,15 @@ export function PrivacyContent({ lang }: { lang: Language }) {
         </li>
         <li>
           <b>App Usage & Analytics:</b> Standard device information, app
-          lifecycle events, and anonymous interaction data for product
-          improvement and debugging. No raw food names, uploaded images, or
-          personally identifiable information (PII) are sent to our analytics
-          servers.
+          lifecycle events, and <b>pseudonymous interaction data</b>, linked to
+          the randomly generated app user ID (see Subscription), for product
+          improvement and to detect errors (e.g. fixed error names when an AI
+          estimate fails). For technical reasons, your <b>IP address</b> is
+          transmitted to PostHog when this data is sent; PostHog may derive an
+          approximate location (country, city) from it. The contents of your
+          entries (meals and food names, weight, nutrition values, health
+          data), uploaded images, names, and email addresses are not sent to
+          PostHog.
         </li>
         <li>
           <b>Support website:</b> When visiting our websites (hosted by Vercel),
@@ -674,7 +690,7 @@ export function PrivacyContent({ lang }: { lang: Language }) {
         </li>
         <li>
           <b>Product Analytics & Diagnostics:</b> legitimate interests (Art.
-          6(1)(f) GDPR) to optimize the app experience and fix crashes.
+          6(1)(f) GDPR) to optimize the app experience and detect errors.
         </li>
       </ul>
 
@@ -725,13 +741,14 @@ export function PrivacyContent({ lang }: { lang: Language }) {
           timestamp) only for abuse/fair-use protection.
         </li>
         <li>
-          <b>PostHog, Inc.</b> — first-party product analytics & crash
-          reporting; region: <b>EU (Frankfurt) / US</b>.
+          <b>PostHog, Inc.</b> — first-party product analytics; region:{" "}
+          <b>EU (Frankfurt) / US</b>. Processes pseudonymous usage data linked
+          to the app user ID and, for technical reasons, the IP address.
         </li>
         <li>
           <b>RevenueCat, Inc.</b> — in-app subscription management (purchase
           verification, subscription status) as a <b>processor</b>; region:{" "}
-          <b>US</b>. Processes an anonymous app user ID and purchase and
+          <b>US</b>. Processes a pseudonymous app user ID and purchase and
           subscription data. Privacy policy:{" "}
           <a
             href="https://www.revenuecat.com/privacy"
@@ -864,9 +881,9 @@ export function PrivacyContent({ lang }: { lang: Language }) {
         Upstash — managed Redis for short-lived rate-limit counters
         (eu-central-1, Frankfurt, AWS).
         <br />
-        PostHog — product analytics & crash reporting (EU).
+        PostHog — product analytics (EU).
         <br />
-        RevenueCat — subscription management with an anonymous app user ID
+        RevenueCat — subscription management with a pseudonymous app user ID
         (US); processor.
         <br />
         Apple — in-app purchases and speech recognition; under Apple&apos;s own
